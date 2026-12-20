@@ -127,15 +127,19 @@ jobs:
             chmod +x ./ci/build_ci.sh
             ./ci/build_ci.sh
           fi
+        env:
+          KBUILD_BUILD_USER: "xxtvrxx233"
+          KBUILD_BUILD_HOST: "Github-actions"
 
       - name: Pack & Upload AnyKernel3 zip
         uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.ak3name.outputs.name }}
           path: anykernel/
+          compression-level: 9
 
       - name: Upload Build log
         uses: actions/upload-artifact@v7
         with:
-          name: build-log
+          archive: false
           path: build.log
